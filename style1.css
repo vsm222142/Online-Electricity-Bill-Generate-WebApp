@@ -1,0 +1,381 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+  overflow-x: hidden;
+}
+
+header{
+    display: flex; 
+    width: 100%;
+    height: 70px;
+    justify-content: space-between;
+    background-color: rgb(80, 80, 231);
+    color: beige;
+    position: static;
+}
+header div{
+    display: flex;
+    /* justify-content: space-between; */
+    width: 30%;
+    height: 60px;
+}
+
+header h2{
+    margin-top: 5px;
+    padding: 14px;
+    
+}
+
+header h2:hover{
+    color: rgb(16, 15, 15);
+    /* border: 2px solid black; */
+    background-color: rgb(18, 117, 209);
+    border-radius: 20px;
+}
+header img{
+    padding: 7px;
+    margin-left: 10px;
+    width: 50px;
+    
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    margin-right: 20px;
+}
+
+a{
+    color: beige;
+    margin: 8px;
+    text-decoration: none;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    
+}
+a:hover{
+    color: rgb(16, 15, 15);
+    /* border: 2px solid black; */
+    background-color: rgb(18, 117, 209);
+    border-radius: 20px;
+    transform: scale(1.1);
+}
+
+.main1{
+    display: flex;
+    justify-content: center;
+    background-image: url("Image/Image_line3_trans.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    position: relative;
+    flex-wrap: wrap;
+    height: 100vh;
+}
+
+.main_part1{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 100px;
+    margin-left: 40px;
+    gap: 20px;
+}
+
+button{
+    padding:15px;
+    margin: 5px;
+    border-radius: 15px;
+}
+.bt1{
+    font-weight: bold;
+    color: white;
+    background-color: rgb(80, 80, 231) ;
+}
+.btn2{
+    font-weight: bold;
+    color: rgb(80, 80, 231);
+    background-color: transparent;
+}
+
+/* Our Features styling */
+
+.main2{
+    /* background-image: url('Elec_bg1.jpg');
+    background-repeat:no-repeat ;
+    background-size: cover; */
+    background-color: rgb(176, 197, 230);
+ /* background-color: paleturquoise; */
+ width: 100%;
+ height: auto;
+ 
+}
+.main2 h1{
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+  
+
+}
+
+.main_part2{
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    height: 400px;
+   
+}
+
+.box1{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+    height: 250px;
+    margin: 40px 20px 20px 20px;
+    background-color: azure;
+    border: 2px solid white;
+    border-radius: 10px;
+    gap: 10px;
+}
+
+.box1:hover{
+    transition: all 0.5s ease-in;
+    /* background-color:rgb(80, 80, 231); */
+    background-color: rgb(115, 152, 210);
+    h2{
+        color: black;
+    }
+    p,i{
+        color: white;
+    }
+    transform: scale(1.1);
+    /* background-color: rgb(60, 60, 194) ; */
+    background-color: rgb(115, 152, 210);
+    
+}
+
+i{
+    font-size: 50px;
+    color: blue;
+    padding: 20px;
+}
+
+.container{
+    width: 100%;
+    height: auto;
+    color: white;
+    background-color: rgba(16, 14, 14, 0.845);
+}
+
+.row{
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 10px 20px 30px;
+    line-height: 1.5;
+    width: 90%;
+}
+
+
+.third{
+    display: flex;
+    flex-direction: column;
+    
+
+}
+.box2{
+    padding: 20px;
+}
+
+p i{
+    font-size: 15px;
+    color: white;
+}
+hr{
+    width: 85%;
+    display: flex;
+    justify-self: center;
+}
+
+.copywrite{
+    display: flex;
+    justify-content: center;
+    padding:50px;
+}
+
+
+/* Start media query  */
+/* Responsive Navbar */
+
+/* Desktop menu-icon for hide */
+
+@media screen and (min-width: 769px) {
+    .menu-icon {
+        display: none !important;
+    }
+    #menu-toggle {
+        display: none !important;
+    }
+}
+.menu-icon {
+    position: absolute;
+    right: 15px;
+    top: 18px;
+}
+
+/* Responsive Navbar for mobile and tablet */
+@media screen and (max-width: 768px) {
+
+    .menu-icon {
+        display: block !important;
+    }
+
+    header {
+        position: relative;
+        flex-direction: column;
+        height: auto;
+        padding-bottom: 10px;
+    }
+
+    /* logo */
+    header div {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Nav  hide  */
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        background-color: rgb(80, 80, 231);
+        margin-top: 10px;
+    }
+
+    /* Checkbox  open */
+    #menu-toggle:checked ~ nav {
+        display: flex !important;
+    }
+
+    nav a {
+        padding: 12px 0;
+        margin: 5px;
+        width: 100%;
+        font-size: 18px;
+    }
+}
+
+
+/* Responsive for tablet  */
+@media screen and (max-width: 992px) {
+
+    .main1{
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 125px;
+        height: 100vh;
+
+    }
+
+    .main_part1{
+          position: absolute;
+          top: 60px;
+        margin-left: 0;
+    }
+
+    .Image1{
+        width: 90%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .main_part2{
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .box1{
+        width: 280px;
+        height: auto;
+    }
+
+    .row{
+        flex-wrap: wrap;
+    }
+
+    .box2{
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/*Responsive for mobile */
+@media screen and (max-width: 576px) {
+      .main1{
+        padding-bottom: 30px;
+    }
+    .main_part1{
+          position: absolute;
+          top: 20px;
+        
+    }
+
+    .main_part1 h1{
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .main_part1 p{
+        font-size: 16px;
+        padding: 0 10px;
+        text-align: center;
+    }
+
+    button{
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .Image1{
+        width: 100%;
+        padding: 10px;
+    }
+
+    .box1{
+        width: 90%;
+        margin: 20px auto;
+    }
+
+    i{
+        font-size: 40px;
+    }
+
+    .row{
+        padding: 10px;
+    }
+
+    .copywrite h5{
+        font-size: 14px;
+        text-align: center;
+    }
+}
+
+
+
+
+
+
+
+

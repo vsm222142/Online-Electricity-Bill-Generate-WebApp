@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity | Bill History</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Bill History Part */
+
+        section {
+            /* background-color: pink; */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: url("https://i.pinimg.com/736x/53/b4/41/53b441078db302cb79d212ab329d1c48.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        section h1 {
+            text-align: center;
+            padding: 20px;
+            color: yellow;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        .inp {
+            padding: 25px;
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .inp input {
+            padding: 15px;
+            border: 1px solid;
+            border-radius: 10px;
+            width: 40%;
+            font-weight: bold;
+
+        }
+
+        .inp select {
+            border-radius: 10px;
+            padding: 15px;
+            width: 25%;
+            font-weight: bold;
+        }
+
+
+        .details {
+            padding: 0px;
+
+            background-color: azure;
+            width: 90%;
+            height: auto;
+            margin-top: 8px;
+            margin-bottom: 100px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            /* border: 2px solid */
+        }
+
+
+
+        table tr th {
+            text-align: center;
+            padding: 20px;
+            margin: 5px 0px;
+            color: azure;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+            background-color: rgb(80, 80, 231);
+        }
+
+        table tr td {
+            text-align: center;
+            border-left: none;
+            border-right: none;
+            padding: 20px;
+            margin: 5px 0px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        td button {
+            border-radius: 15px;
+            padding: 8px;
+        }
+
+        td .bt1 {
+            background-color: rgb(224, 224, 22);
+            color: black;
+
+        }
+
+        td .bt2 {
+            background-color: green;
+            color: white;
+
+        }
+
+
+        /* Media query for this page */
+
+        /* For tablets */
+
+        @media (max-width: 768px) {
+
+            .inp {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .inp input,
+            .inp select {
+                width: 100%;
+            }
+
+            .details {
+                width: 95%;
+            }
+        }
+
+
+        /* For Mobiles  */
+        @media (max-width: 600px) {
+
+            section h1 {
+                font-size: 22px;
+            }
+
+            .inp {
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .inp input,
+            .inp select {
+                width: 100%;
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .details {
+                width: 98%;
+                margin-bottom: 50px;
+            }
+
+            /* Table Responsive Scroll */
+            table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            table tr th,
+            table tr td {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            td button {
+                padding: 6px 12px;
+                border-radius: 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar  -->
+    <header>
+
+        <div>
+            <img src="Image/Electric_logo-removebg-preview.png" alt="Electricity" title="Electric Power">
+            <h2>Electricity</h2>
+        </div>
+
+        <!-- Hamburger Toggle Button-->
+        <input type="checkbox" id="menu-toggle" style="display:none;">
+        <label for="menu-toggle" class="menu-icon"
+            style="font-size:30px; margin-right:20px; cursor:pointer; display:none;">
+            &#9776;
+        </label>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="Ele_About.html">About Us</a>
+            <a href="Bill_generation.html">Bill Generation</a>
+            <a href="Bill_Information.html">Bill Information</a>
+            <a href="Bill History.html">Bill History</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- Bill History part -->
+    <section>
+        <h1>Bill History</h1>
+
+        <div class="details">
+            <form action="#">
+                <div class="inp">
+                    <input type="search" autofocus required placeholder="Search by customer numbers ....">
+                    <select name="st" autofocus required id="st1">
+                        <option value="All_st">Select State</option>
+                        <option value="Mh">Maharastra</option>
+                        <option value="Up">Uttar Pradesh</option>
+                        <option value="Mp">Madhya Pradesh</option>
+                        <option value="Dh">New Delhi</option>
+                        <option value="Hy">Haryana</option>
+                    </select>
+
+                    <select autofocus required name="Mont" id="Mt1">
+                        <option value="All">Select Month</option>
+                        <option value="j1">Janvuary</option>
+                        <option value="F">February</option>
+                        <option value="M">March</option>
+                        <option value="A">April</option>
+                        <option value="M">May</option>
+                        <option value="jn">June</option>
+                        <option value="jly">July</option>
+                        <option value="Ag">August</option>
+                        <option value="sp">September</option>
+                        <option value="ot">October</option>
+                        <option value="Nv">November</option>
+                        <option value="De">December</option>
+                    </select>
+                </div>
+            </form>
+            <table>
+
+                <tr>
+                    <th>Bill Date</th>
+                    <th>Consumer No.</th>
+                    <th>Name</th>
+                    <th>Units</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+
+                </tr>
+                <tr>
+                    <td>12/04/2025</td>
+                    <td>345685567321</td>
+                    <td>Alok Yadav</td>
+                    <td>390</td>
+                    <td>Rs. 2885.00</td>
+                    <td><button class="bt1">Pending</button></td>
+                </tr>
+                <tr>
+                    <td>15/04/2025</td>
+                    <td>345685564567</td>
+                    <td>Deepak Gupta</td>
+                    <td>50</td>
+                    <td>Rs. 575.00</td>
+                    <td><button class="bt2">Paid</button></td>
+                </tr>
+                <tr>
+
+                    <td>20/04/2025</td>
+                    <td>345685567532</td>
+                    <td>Rosani My</td>
+                    <td>270</td>
+                    <td>Rs. 1080.00</td>
+                    <td><button class="bt1">Pending</button></td>
+
+                </tr>
+                <tr>
+                    <td>25/06/2025</td>
+                    <td>345685567532</td>
+                    <td>Sunil Pal</td>
+                    <td>50</td>
+                    <td>Rs. 575.00</td>
+                    <td><button class="bt2">Paid</button></td>
+                </tr>
+            </table>
+        </div>
+
+
+
+    </section>
+
+
+
+    <!-- Footer part Coding -->
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="box2">
+                    <h4>Electric Bill System</h4>
+                    <p>Your brused partner for electricity bill management .</p>
+                </div>
+                <div class="box2 secondd">
+                    <h4>Quick Links</h4>
+                    <p>About Us</p>
+                    <p>Bill Generation</p>
+                    <p>Contact Us</p>
+
+                </div>
+                <div class="box2 third">
+                    <h4>Contact Info</h4>
+
+                    <p> <i class="fa-solid fa-location-dot"></i> Shree computer electric bill private Office. </p>
+
+                    <p> <i class="fa-solid fa-envelope"></i>shreecomputer@electricbill.com</p>
+
+                    <p> <i class="fa-solid fa-phone-volume"></i>+919523829052</p>
+
+                    <p> <i class="fa-solid fa-clock"></i>Mon-Fri 9:00AM - 6PM</p>
+                </div>
+            </div>
+            <hr>
+            <div class="copywrite">
+                <h5>&copy; 2025 Electric Bill System All rights reserved developed by Vishal Maurya</h5>
+            </div>
+        </div>
+    </footer>
+
+
+
+</body>
+
+</html>
